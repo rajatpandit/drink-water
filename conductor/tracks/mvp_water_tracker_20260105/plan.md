@@ -20,14 +20,14 @@ This plan outlines the steps for building the Minimum Viable Product (MVP) for t
 
 ## Phase 2: Interactive Water Tracking & Goal Management
 
--   [ ] Task: Implement Circular Progress Indicator and Intake Display
-    -   [ ] Subtask: Write tests for circular progress indicator rendering based on water intake and goal.
-    -   [ ] Subtask: Implement the circular progress indicator.
-    -   [ ] Subtask: Write tests for intake text display updating with water intake and goal.
-    -   [ ] Subtask: Implement the intake text display (e.g., "3 / 8 glasses").
--   [ ] Task: Implement Interactive Water Logging
-    -   [ ] Subtask: Write tests for tap interaction incrementing water intake.
-    -   [ ] Subtask: Implement tap gesture detection on the circular progress indicator.
+-   [x] Task: Implement Circular Progress Indicator and Intake Display d0a3553
+    -   [x] Subtask: Write tests for circular progress indicator rendering based on water intake and goal.
+    -   [x] Subtask: Implement the circular progress indicator.
+    -   [x] Subtask: Write tests for intake text display updating with water intake and goal.
+    -   [x] Subtask: Implement the intake text display (e.g., "3 / 8 glasses").
+-   [~] Task: Implement Interactive Water Logging
+    -   [x] Subtask: Write tests for tap interaction incrementing water intake.
+    -   [x] Subtask: Implement tap gesture detection on the circular progress indicator.
     -   [ ] Subtask: Write tests for fluid animation trigger on tap.
     -   [ ] Subtask: Implement a placeholder fluid/splashing animation on tap.
 -   [ ] Task: Implement Goal Completion Feedback
