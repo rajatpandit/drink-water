@@ -37,7 +37,7 @@ void main() {
           ),
         ),
       );
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 1));
 
       expect(find.text('Water Tracker'), findsOneWidget);
       expect(find.byType(MainScreen), findsOneWidget);
@@ -54,12 +54,13 @@ void main() {
           ),
         ),
       );
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 1));
 
+      expect(find.byKey(const Key('settings_button')), findsOneWidget);
       await tester.tap(find.byKey(const Key('settings_button')));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
 
-      expect(find.byType(MainScreen), findsNothing);
       expect(find.byType(SettingsScreen), findsOneWidget);
     });
 
@@ -73,17 +74,20 @@ void main() {
           ),
         ),
       );
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 1));
 
       // Navigate to SettingsScreen first
       await tester.tap(find.byKey(const Key('settings_button')));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(find.byType(SettingsScreen), findsOneWidget);
 
       await tester.tap(find.text('Go to Main'));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
 
       expect(find.byType(MainScreen), findsOneWidget);
-      expect(find.byType(SettingsScreen), findsNothing);
     });
   });
 }

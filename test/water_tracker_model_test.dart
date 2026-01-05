@@ -27,5 +27,13 @@ void main() {
       tracker.setDailyGoal(12);
       expect(tracker.dailyGoal, 12);
     });
+
+    test('Intake does not exceed daily goal', () {
+      final tracker = WaterTracker(dailyGoal: 2);
+      tracker.incrementIntake();
+      tracker.incrementIntake();
+      tracker.incrementIntake(); // Should still be 2
+      expect(tracker.currentIntake, 2);
+    });
   });
 }

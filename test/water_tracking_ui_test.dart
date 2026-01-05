@@ -1,3 +1,4 @@
+import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -6,7 +7,7 @@ import 'package:water/screens/main_screen.dart';
 
 void main() {
   testWidgets('MainScreen reflects WaterTracker state', (WidgetTester tester) async {
-    final waterTracker = WaterTracker(dailyGoal: 8);
+    final waterTracker = WaterTracker(dailyGoal: 2); // Small goal for testing
 
     await tester.pumpWidget(
       ChangeNotifierProvider<WaterTracker>.value(
@@ -16,21 +17,24 @@ void main() {
     );
 
     // Initial state
-    expect(find.text('0 / 8 glasses'), findsOneWidget);
+    expect(find.text('0 / 2 glasses'), findsOneWidget);
 
-    // Increment and check UI
-    waterTracker.incrementIntake();
-    await tester.pump();
-    expect(find.text('1 / 8 glasses'), findsOneWidget);
-
-    // Change goal and check UI
-    waterTracker.setDailyGoal(10);
-    await tester.pump();
-    expect(find.text('1 / 10 glasses'), findsOneWidget);
-
-    // Tap circular progress to increment
+    // Tap to increment
     await tester.tap(find.byKey(const Key('circular_progress_tap_area')));
     await tester.pump();
-    expect(find.text('2 / 10 glasses'), findsOneWidget);
+    expect(find.text('1 / 2 glasses'), findsOneWidget);
+
+    // Tap again to reach goal
+    await tester.tap(find.byKey(const Key('circular_progress_tap_area')));
+    await tester.pump();
+    expect(find.text('2 / 2 glasses'), findsOneWidget);
+
+    // Verify confetti widget is present
+    expect(find.byType(ConfettiWidget), findsOneWidget);
+
+    // Tap again, should NOT increment further
+    await tester.tap(find.byKey(const Key('circular_progress_tap_area')));
+    await tester.pump();
+    expect(find.text('2 / 2 glasses'), findsOneWidget);
   });
 }

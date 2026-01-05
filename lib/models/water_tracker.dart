@@ -15,9 +15,13 @@ class WaterTracker extends ChangeNotifier {
 
   double get progress => _currentIntake / _dailyGoal;
 
+  bool get isGoalReached => _currentIntake >= _dailyGoal;
+
   void incrementIntake() {
-    _currentIntake++;
-    notifyListeners();
+    if (_currentIntake < _dailyGoal) {
+      _currentIntake++;
+      notifyListeners();
+    }
   }
 
   void setDailyGoal(int goal) {
