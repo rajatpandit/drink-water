@@ -29,7 +29,7 @@ class _StreakMandalaState extends State<StreakMandala> with SingleTickerProvider
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 30), // Slower rotation
+      duration: const Duration(seconds: 30),
     );
     _checkGoal();
   }
@@ -101,14 +101,11 @@ class MandalaPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
     final maxRadius = size.width / 2;
-    // Area clear for the central water indicator (reduced further for 150 circle)
-    final innerRadius = maxRadius * 0.35; 
+    final innerRadius = maxRadius * 0.35;
 
     final random = Random(visualSeed);
-
     final isDark = brightness == Brightness.dark;
 
-    // Palette: Bold & Colorful - Adjusted for theme
     final List<Color> palette = isDark 
       ? [
           Colors.cyanAccent,
@@ -137,7 +134,7 @@ class MandalaPainter extends CustomPainter {
       
       double radiusVariation = random.nextDouble() * 15.0; 
       int petals = 8 + (streakCount % 8) + (i * 2);
-      Color layerColor = palette[i % palette.length].withOpacity(isDark ? 0.8 : 0.6);
+      Color layerColor = palette[i % palette.length].withOpacity(isDark ? 0.6 : 0.45);
       
       _drawArtisticLayer(canvas, center, layerRadius + radiusVariation, petals, layerColor, i, random);
     }
@@ -157,18 +154,12 @@ class MandalaPainter extends CustomPainter {
       ..strokeWidth = index % 2 == 0 ? 3.0 : 1.5
       ..strokeCap = StrokeCap.round;
 
-    final fillPaint = Paint()
-      ..color = color.withOpacity(0.1)
-      ..style = PaintingStyle.fill;
-
     final angleStep = (2 * pi) / petals;
     final rotationOffset = index % 2 == 0 ? 0.0 : (angleStep / 2);
 
     final path = Path();
 
     for (int i = 0; i < petals; i++) {
-      // Add a bit of jitter/randomness to the angle and radius per petal
-      // This is "retained" because Random(visualSeed) produces the same sequence
       double jitter = (random.nextDouble() - 0.5) * 0.1; 
       double radiusJitter = (random.nextDouble() - 0.5) * 10.0;
       
@@ -185,7 +176,7 @@ class MandalaPainter extends CustomPainter {
         final innerPoint = Offset(center.dx + (currentRadius * 0.85) * cos(nextAngle), center.dy + (currentRadius * 0.85) * sin(nextAngle));
         if (i == 0) path.moveTo(point.dx, point.dy);
         path.lineTo(innerPoint.dx, innerPoint.dy);
-        canvas.drawCircle(point, 4.0, fillPaint..color = color.withOpacity(0.6));
+        _drawGlassyCircle(canvas, point, 4.0, color, isFill: true);
       } else if (index % 3 == 1) {
         final nextAngle = ((i + 1) * angleStep) + rotationOffset;
         final nextPoint = Offset(center.dx + currentRadius * cos(nextAngle), center.dy + currentRadius * sin(nextAngle));
@@ -193,17 +184,68 @@ class MandalaPainter extends CustomPainter {
         if (i == 0) path.moveTo(point.dx, point.dy);
         path.quadraticBezierTo(controlPoint.dx, controlPoint.dy, nextPoint.dx, nextPoint.dy);
       } else {
-        canvas.drawLine(center, point, paint..strokeWidth = 0.8);
-        canvas.drawCircle(point, 3.0, paint..style = PaintingStyle.fill..color = color);
+        _drawGlassyLine(canvas, center, point, color, 0.8);
+        _drawGlassyCircle(canvas, point, 3.0, color, isFill: true);
       }
     }
 
     if (index % 3 == 0) {
       path.close();
-      canvas.drawPath(path, paint..style = PaintingStyle.stroke);
+      _drawGlassyPath(canvas, path, paint, color);
     } else if (index % 3 == 1) {
-      canvas.drawPath(path, paint..style = PaintingStyle.stroke);
+      _drawGlassyPath(canvas, path, paint, color);
     }
+  }
+
+  void _drawGlassyPath(Canvas canvas, Path path, Paint paint, Color color) {
+    // 1. Soft, diffused shadow
+    final shadowPaint = Paint()
+      ..color = color.withOpacity(0.15)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6.0)
+      ..style = paint.style
+      ..strokeWidth = paint.strokeWidth + 2;
+    canvas.drawPath(path, shadowPaint);
+
+    // 2. Main glassy line
+    canvas.drawPath(path, paint);
+
+    // 3. Subtle highlight
+    if (paint.style == PaintingStyle.stroke) {
+      final highlightPaint = Paint()
+        ..color = Colors.white.withOpacity(0.25)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = paint.strokeWidth * 0.4;
+      canvas.drawPath(path, highlightPaint);
+    }
+  }
+
+  void _drawGlassyCircle(Canvas canvas, Offset point, double radius, Color color, {bool isFill = false}) {
+    final shadowPaint = Paint()
+      ..color = color.withOpacity(0.15)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4.0)
+      ..style = isFill ? PaintingStyle.fill : PaintingStyle.stroke;
+    canvas.drawCircle(point, radius + 1, shadowPaint);
+
+    final mainPaint = Paint()
+      ..color = color.withOpacity(0.7)
+      ..style = isFill ? PaintingStyle.fill : PaintingStyle.stroke
+      ..strokeWidth = 1.5;
+    canvas.drawCircle(point, radius, mainPaint);
+  }
+
+  void _drawGlassyLine(Canvas canvas, Offset p1, Offset p2, Color color, double width) {
+    final shadowPaint = Paint()
+      ..color = color.withOpacity(0.1)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3.0)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width + 2;
+    canvas.drawLine(p1, p2, shadowPaint);
+
+    final mainPaint = Paint()
+      ..color = color.withOpacity(0.5)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width;
+    canvas.drawLine(p1, p2, mainPaint);
   }
 
   @override
@@ -211,6 +253,7 @@ class MandalaPainter extends CustomPainter {
     return oldDelegate.currentIntake != currentIntake ||
            oldDelegate.streakCount != streakCount ||
            oldDelegate.dailyGoal != dailyGoal ||
-           oldDelegate.visualSeed != visualSeed;
+           oldDelegate.visualSeed != visualSeed ||
+           oldDelegate.brightness != brightness;
   }
 }
