@@ -44,7 +44,7 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Go to Settings'));
+      await tester.tap(find.byKey(const Key('settings_button')));
       await tester.pumpAndSettle();
 
       expect(find.byType(MainScreen), findsNothing);
@@ -59,7 +59,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Navigate to SettingsScreen first
-      await tester.tap(find.text('Go to Settings'));
+      await tester.tap(find.byKey(const Key('settings_button')));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Go to Main'));
