@@ -54,21 +54,21 @@ This plan outlines the steps for building the Minimum Viable Product (MVP) for t
     -   [x] Subtask: Implement basic local history persistence.
 -   [x] Task: Conductor - User Manual Verification 'Streak Visualization & Data Persistence' 5a11b77
 
-## Phase 4: Settings & Reminders
+## Phase 4: Settings & Reminders [checkpoint: 9d47086]
 
--   [ ] Task: Implement Settings Page UI
-    -   [ ] Subtask: Write tests for presence of daily goal input, reminder toggle, and reset button on SettingsScreen.
-    -   [ ] Subtask: Implement the static UI for the Settings Page, including an input for daily goal, a toggle for reminders, and a reset button.
--   [ ] Task: Implement Daily Goal Setting Functionality
-    -   [ ] Subtask: Write tests for updating daily goal and persistence.
-    -   [ ] Subtask: Implement logic to update and save the daily water intake goal from the Settings Page.
-    -   [ ] Subtask: Ensure MainScreen dynamically updates based on new goal.
--   [ ] Task: Implement Reminder Toggle Functionality
-    -   [ ] Subtabask: Write tests for reminder toggle state persistence.
-    -   [ ] Subtask: Implement logic to toggle and save reminder preference.
-    -   [ ] Subtask: (Out of scope for MVP: Actual system-level reminder scheduling. This task focuses on app-internal preference).
--   [ ] Task: Implement Reset Data Functionality
-    -   [ ] Subtask: Write tests for resetting all app data upon user confirmation.
-    -   [ ] Subtask: Implement a confirmation dialog for data reset.
-    -   [ ] Subtask: Implement logic to clear all locally persisted data (goals, intake, streaks, history).
--   [ ] Task: Conductor - User Manual Verification 'Settings & Reminders' (Protocol in workflow.md)
+-   [x] Task: Implement Settings Page UI 9d47086
+    -   [x] Subtask: Write tests for presence of daily goal input, reminder toggle, and reset button on SettingsScreen.
+    -   [x] Subtask: Implement the static UI for the Settings Page, including an input for daily goal, a toggle for reminders, and a reset button.
+-   [x] Task: Implement Daily Goal Setting Functionality 9d47086
+    -   [x] Subtask: Write tests for updating daily goal and persistence.
+    -   [x] Subtask: Implement logic to update and save the daily water intake goal from the Settings Page.
+    -   [x] Subtask: Ensure MainScreen dynamically updates based on new goal.
+-   [x] Task: Implement Reminder Toggle Functionality 9d47086
+    -   [x] Subtabask: Write tests for reminder toggle state persistence.
+    -   [x] Subtask: Implement logic to toggle and save reminder preference.
+    -   [x] Subtask: (Out of scope for MVP: Actual system-level reminder scheduling. This task focuses on app-internal preference).
+-   [x] Task: Implement Reset Data Functionality 9d47086
+    -   [x] Subtask: Write tests for resetting all app data upon user confirmation.
+    -   [x] Subtask: Implement a confirmation dialog for data reset.
+    -   [x] Subtask: Implement logic to clear all locally persisted data (goals, intake, streaks, history).
+-   [x] Task: Conductor - User Manual Verification 'Settings & Reminders' 9d47086
