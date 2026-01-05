@@ -6,6 +6,7 @@ import 'package:water/models/water_tracker.dart';
 import 'package:water/screens/main_screen.dart';
 import 'package:water/screens/settings_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:water/models/theme_model.dart';
 
 void main() {
   group('App Navigation Tests', () {
@@ -35,8 +36,11 @@ void main() {
     testWidgets('MainApp builds and shows MainScreen initially', (WidgetTester tester) async {
       final router = createRouter();
       await tester.pumpWidget(
-        ChangeNotifierProvider(
-          create: (_) => WaterTracker(),
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider(create: (_) => WaterTracker()),
+            ChangeNotifierProvider(create: (_) => ThemeModel()),
+          ],
           child: MaterialApp.router(
             routerConfig: router,
           ),
@@ -52,8 +56,11 @@ void main() {
     testWidgets('Can navigate from MainScreen to SettingsScreen', (WidgetTester tester) async {
       final router = createRouter();
       await tester.pumpWidget(
-        ChangeNotifierProvider(
-          create: (_) => WaterTracker(),
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider(create: (_) => WaterTracker()),
+            ChangeNotifierProvider(create: (_) => ThemeModel()),
+          ],
           child: MaterialApp.router(
             routerConfig: router,
           ),
@@ -72,8 +79,11 @@ void main() {
     testWidgets('Can navigate from SettingsScreen back to MainScreen', (WidgetTester tester) async {
       final router = createRouter();
       await tester.pumpWidget(
-        ChangeNotifierProvider(
-          create: (_) => WaterTracker(),
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider(create: (_) => WaterTracker()),
+            ChangeNotifierProvider(create: (_) => ThemeModel()),
+          ],
           child: MaterialApp.router(
             routerConfig: router,
           ),

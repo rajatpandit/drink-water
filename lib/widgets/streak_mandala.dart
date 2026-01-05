@@ -1,21 +1,51 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 
-class StreakMandala extends StatelessWidget {
+class StreakMandala extends StatefulWidget {
   final int streakCount;
   final double size;
 
   const StreakMandala({
     super.key,
     required this.streakCount,
-    this.size = 100.0,
+    this.size = 300.0,
   });
 
   @override
+  State<StreakMandala> createState() => _StreakMandalaState();
+}
+
+class _StreakMandalaState extends State<StreakMandala> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 20),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return CustomPaint(
-      size: Size(size, size),
-      painter: MandalaPainter(streakCount: streakCount),
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) {
+        return Transform.rotate(
+          angle: _controller.value * 2 * pi,
+          child: CustomPaint(
+            size: Size(widget.size, widget.size),
+            painter: MandalaPainter(streakCount: widget.streakCount),
+          ),
+        );
+      },
     );
   }
 }
@@ -29,25 +59,24 @@ class MandalaPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
     final maxRadius = size.width / 2;
+    
+    // Clear zone for the water circle (approx 120 radius for 240 width)
+    final innerClearZone = maxRadius * 0.75; 
 
     if (streakCount == 0) {
-      final paint = Paint()
-        ..color = Colors.blue.withOpacity(0.2)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2;
-      canvas.drawCircle(center, maxRadius * 0.5, paint);
+      // Draw nothing or a faint guide if streak is 0
       return;
     }
 
-    // Determine how many layers and petals based on streak
-    final layers = (streakCount / 7).floor() + 1;
-    final petalsPerLayer = 6 + (streakCount % 7);
+    final layers = (streakCount / 5).floor() + 1;
+    final petalsBase = 8 + (streakCount % 5);
 
     for (int l = 0; l < layers; l++) {
-      final layerRadius = (maxRadius / layers) * (l + 1);
-      final layerColor = Colors.blue.withOpacity(0.8 / (l + 1));
+      // Start drawing outside the clear zone
+      final layerRadius = innerClearZone + ((maxRadius - innerClearZone) / layers) * l;
+      final layerColor = Colors.teal.withOpacity(0.4 - (l * 0.05));
       
-      _drawLayer(canvas, center, layerRadius, petalsPerLayer, layerColor);
+      _drawLayer(canvas, center, layerRadius, petalsBase + (l * 2), layerColor);
     }
   }
 
@@ -55,24 +84,21 @@ class MandalaPainter extends CustomPainter {
     final paint = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
+      ..strokeWidth = 3;
 
     final angleStep = (2 * pi) / petals;
 
     for (int i = 0; i < petals; i++) {
       final angle = i * angleStep;
+      // Draw petals radiating outward
       final petalCenter = Offset(
-        center.dx + radius * 0.7 * cos(angle),
-        center.dy + radius * 0.7 * sin(angle),
+        center.dx + radius * cos(angle),
+        center.dy + radius * sin(angle),
       );
       
-      canvas.drawCircle(petalCenter, radius * 0.3, paint);
-      
-      // Draw lines connecting to center for a more geometric look
-      canvas.drawLine(center, petalCenter, paint..strokeWidth = 1);
+      canvas.drawCircle(petalCenter, 10, paint);
+      canvas.drawLine(center, petalCenter, paint..strokeWidth = 1.5);
     }
-    
-    canvas.drawCircle(center, radius * 0.1, paint..style = PaintingStyle.fill);
   }
 
   @override

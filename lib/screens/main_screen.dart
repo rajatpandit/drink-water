@@ -55,24 +55,23 @@ class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateM
       ),
       body: Stack(
         children: [
+          // Aura Layer (Mandala)
+          Center(
+            child: SizedBox(
+              width: 320, // Slightly larger than water circle
+              height: 320,
+              child: StreakMandala(
+                streakCount: tracker.streakCount,
+                size: 320,
+              ),
+            ),
+          ),
+          
+          // Foreground Layer (Water Circle)
           Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Column(
-                  children: [
-                    StreakMandala(
-                      streakCount: tracker.streakCount,
-                      size: 80,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      '${tracker.streakCount} Day Streak',
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 40),
                 GestureDetector(
                   key: const Key('circular_progress_tap_area'),
                   onTap: () => _onTap(tracker),
@@ -99,11 +98,33 @@ class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateM
                     ),
                   ),
                 ),
-                const SizedBox(height: 40),
-                const Text('Tap to add water'),
+                const SizedBox(height: 24),
+                // Secondary Info Card
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                    child: Column(
+                      children: [
+                        Text(
+                          '${tracker.streakCount} Day Streak',
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.blueGrey,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        const Text(
+                          'Tap to hydrate',
+                          style: TextStyle(fontSize: 12, color: Colors.grey),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
+          
           Align(
             alignment: Alignment.center,
             child: ConfettiWidget(
