@@ -102,24 +102,28 @@ class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateM
                 ),
                 const SizedBox(height: 24),
                 // Secondary Info Card
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                    child: Column(
-                      children: [
-                        Text(
-                          '${tracker.streakCount} Day Streak',
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.blueGrey,
+                AnimatedOpacity(
+                  duration: const Duration(seconds: 3),
+                  opacity: tracker.isGoalReached ? 0.0 : 1.0,
+                  child: Card(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                      child: Column(
+                        children: [
+                          Text(
+                            '${tracker.streakCount} Day Streak',
+                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: Colors.blueGrey,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 4),
-                        const Text(
-                          'Tap to hydrate',
-                          style: TextStyle(fontSize: 12, color: Colors.grey),
-                        ),
-                      ],
+                          const SizedBox(height: 4),
+                          const Text(
+                            'Tap to hydrate',
+                            style: TextStyle(fontSize: 12, color: Colors.grey),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

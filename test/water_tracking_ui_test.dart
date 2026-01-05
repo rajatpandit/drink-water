@@ -37,6 +37,12 @@ void main() {
     // Verify confetti widget is present
     expect(find.byType(ConfettiWidget), findsOneWidget);
 
+    // Verify streak label opacity
+    final animatedOpacityFinder = find.byType(AnimatedOpacity);
+    expect(animatedOpacityFinder, findsOneWidget);
+    final AnimatedOpacity animatedOpacity = tester.widget(animatedOpacityFinder);
+    expect(animatedOpacity.opacity, 0.0);
+
     // Tap again, should NOT increment further
     await tester.tap(find.byKey(const Key('circular_progress_tap_area')));
     await tester.pump();
