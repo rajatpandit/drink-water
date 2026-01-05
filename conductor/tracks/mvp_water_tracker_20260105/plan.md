@@ -7,15 +7,15 @@ This plan outlines the steps for building the Minimum Viable Product (MVP) for t
 ## Phase 1: Project Setup & Core UI Foundation
 
 -   [x] Task: Conductor - Set up Flutter project 0595dd7
-    -   [ ] Subtask: Initialize a new Flutter project for web and Android.
-    -   [ ] Subtask: Configure basic project structure and dependencies (e.g., `provider` for state management, any other UI packages if needed).
-    -   [ ] Subtask: Integrate Material 3 design system.
--   [ ] Task: Implement basic app navigation
-    -   [ ] Subtask: Write tests for navigation between main screen and settings screen.
-    -   [ ] Subtask: Implement basic routing for MainScreen and SettingsScreen.
--   [ ] Task: Implement Main Tracking Screen static layout
-    -   [ ] Subtask: Write tests for presence of key UI elements on MainScreen (circular progress placeholder, text display placeholder, settings button placeholder, streak visualization placeholder).
-    -   [ ] Subtask: Implement the initial static layout for the Main Tracking Screen, including placeholders for the circular progress indicator, intake text, settings button, and streak visualization.
+    -   [x] Subtask: Initialize a new Flutter project for web and Android.
+    -   [x] Subtask: Configure basic project structure and dependencies (e.g., `provider` for state management, any other UI packages if needed).
+    -   [x] Subtask: Integrate Material 3 design system.
+-   [x] Task: Implement basic app navigation 2f62bb7
+    -   [x] Subtask: Write tests for navigation between main screen and settings screen.
+    -   [x] Subtask: Implement basic routing for MainScreen and SettingsScreen.
+-   [x] Task: Implement Main Tracking Screen static layout 1c5ac70
+    -   [x] Subtask: Write tests for presence of key UI elements on MainScreen (circular progress placeholder, text display placeholder, settings button placeholder, streak visualization placeholder).
+    -   [x] Subtask: Implement the initial static layout for the Main Tracking Screen, including placeholders for the circular progress indicator, intake text, settings button, and streak visualization.
 -   [ ] Task: Conductor - User Manual Verification 'Project Setup & Core UI Foundation' (Protocol in workflow.md)
 
 ## Phase 2: Interactive Water Tracking & Goal Management
