@@ -5,9 +5,14 @@ import 'package:provider/provider.dart';
 import 'package:water/models/water_tracker.dart';
 import 'package:water/screens/main_screen.dart';
 import 'package:water/screens/settings_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('App Navigation Tests', () {
+    setUp(() {
+      SharedPreferences.setMockInitialValues({});
+    });
+
     GoRouter createRouter() => GoRouter(
           routes: <RouteBase>[
             GoRoute(

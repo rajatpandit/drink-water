@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:liquid_progress_indicator_v2/liquid_progress_indicator.dart';
 import 'package:provider/provider.dart';
 import 'package:water/models/water_tracker.dart';
+import 'package:water/widgets/streak_mandala.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -58,9 +59,18 @@ class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateM
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Text(
-                  'Streak',
-                  key: Key('streak_placeholder'),
+                Column(
+                  children: [
+                    StreakMandala(
+                      streakCount: tracker.streakCount,
+                      size: 80,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      '${tracker.streakCount} Day Streak',
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 40),
                 GestureDetector(

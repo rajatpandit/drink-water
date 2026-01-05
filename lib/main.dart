@@ -5,10 +5,14 @@ import 'package:water/models/water_tracker.dart';
 import 'package:water/screens/main_screen.dart';
 import 'package:water/screens/settings_screen.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final waterTracker = WaterTracker();
+  await waterTracker.loadSettings();
+
   runApp(
-    ChangeNotifierProvider(
-      create: (context) => WaterTracker(),
+    ChangeNotifierProvider.value(
+      value: waterTracker,
       child: const MainApp(),
     ),
   );

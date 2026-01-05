@@ -4,8 +4,14 @@ import 'package:liquid_progress_indicator_v2/liquid_progress_indicator.dart';
 import 'package:provider/provider.dart';
 import 'package:water/models/water_tracker.dart';
 import 'package:water/screens/main_screen.dart';
+import 'package:water/widgets/streak_mandala.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   testWidgets('MainScreen has key UI elements', (WidgetTester tester) async {
     await tester.pumpWidget(
       ChangeNotifierProvider(
@@ -23,7 +29,7 @@ void main() {
     // Check for Settings Button
     expect(find.byType(IconButton), findsOneWidget);
 
-    // Check for Streak Visualization Placeholder
-    expect(find.byKey(const Key('streak_placeholder')), findsOneWidget);
+    // Check for Streak Mandala
+    expect(find.byType(StreakMandala), findsOneWidget);
   });
 }

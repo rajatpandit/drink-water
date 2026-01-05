@@ -2,10 +2,15 @@ import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:water/models/water_tracker.dart';
 import 'package:water/screens/main_screen.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   testWidgets('MainScreen reflects WaterTracker state', (WidgetTester tester) async {
     final waterTracker = WaterTracker(dailyGoal: 2); // Small goal for testing
 
