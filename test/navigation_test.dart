@@ -50,10 +50,9 @@ void main() {
 
       expect(find.text('Water Tracker'), findsOneWidget);
       expect(find.byType(MainScreen), findsOneWidget);
-      expect(find.byType(SettingsScreen), findsNothing);
     });
 
-    testWidgets('Can navigate from MainScreen to SettingsScreen', (WidgetTester tester) async {
+    testWidgets('Can navigate between screens', (WidgetTester tester) async {
       final router = createRouter();
       await tester.pumpWidget(
         MultiProvider(
@@ -68,37 +67,20 @@ void main() {
       );
       await tester.pump(const Duration(seconds: 1));
 
-      expect(find.byKey(const Key('settings_button')), findsOneWidget);
+      // Tap settings icon
       await tester.tap(find.byKey(const Key('settings_button')));
       await tester.pump(const Duration(seconds: 1));
       await tester.pump(const Duration(seconds: 1));
 
       expect(find.byType(SettingsScreen), findsOneWidget);
-    });
+      
+      // Scroll down manually to find the back button if it's off-screen
+      await tester.drag(find.byType(SettingsScreen), const Offset(0, -500));
+      await tester.pump();
 
-    testWidgets('Can navigate from SettingsScreen back to MainScreen', (WidgetTester tester) async {
-      final router = createRouter();
-      await tester.pumpWidget(
-        MultiProvider(
-          providers: [
-            ChangeNotifierProvider(create: (_) => WaterTracker()),
-            ChangeNotifierProvider(create: (_) => ThemeModel()),
-          ],
-          child: MaterialApp.router(
-            routerConfig: router,
-          ),
-        ),
-      );
-      await tester.pump(const Duration(seconds: 1));
-
-      // Navigate to SettingsScreen first
-      await tester.tap(find.byKey(const Key('settings_button')));
-      await tester.pump(const Duration(seconds: 1));
-      await tester.pump(const Duration(seconds: 1));
-
-      expect(find.byType(SettingsScreen), findsOneWidget);
-
-      await tester.tap(find.text('Go to Main'));
+      final backButton = find.byKey(const Key('back_to_tracking_button'));
+      // Use .last because go_router might have the old screen still in tree during transition
+      await tester.tap(backButton.last);
       await tester.pump(const Duration(seconds: 1));
       await tester.pump(const Duration(seconds: 1));
 

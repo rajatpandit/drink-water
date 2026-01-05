@@ -7,11 +7,13 @@ class WaterTracker extends ChangeNotifier {
   static const String _keyStreak = 'water_streak';
   static const String _keyLastDate = 'water_last_date';
   static const String _keyGoalReachedToday = 'water_goal_reached_today';
+  static const String _keyReminders = 'water_reminders';
 
   int _currentIntake = 0;
   int _dailyGoal = 8;
   int _streakCount = 0;
   bool _isGoalReachedToday = false;
+  bool _remindersEnabled = true;
 
   WaterTracker({int? dailyGoal, int? streakCount}) {
     if (dailyGoal != null) {
@@ -25,6 +27,7 @@ class WaterTracker extends ChangeNotifier {
   int get currentIntake => _currentIntake;
   int get dailyGoal => _dailyGoal;
   int get streakCount => _streakCount;
+  bool get remindersEnabled => _remindersEnabled;
 
   double get progress => _currentIntake / _dailyGoal;
 
@@ -36,6 +39,7 @@ class WaterTracker extends ChangeNotifier {
     _dailyGoal = prefs.getInt(_keyGoal) ?? 8;
     _streakCount = prefs.getInt(_keyStreak) ?? 0;
     _isGoalReachedToday = prefs.getBool(_keyGoalReachedToday) ?? false;
+    _remindersEnabled = prefs.getBool(_keyReminders) ?? true;
     
     // Simple logic to reset intake if day has changed (very basic)
     final lastDateStr = prefs.getString(_keyLastDate);
@@ -57,6 +61,13 @@ class WaterTracker extends ChangeNotifier {
       await prefs.setString(_keyLastDate, todayStr);
     }
     
+    notifyListeners();
+  }
+
+  Future<void> setRemindersEnabled(bool enabled) async {
+    _remindersEnabled = enabled;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_keyReminders, _remindersEnabled);
     notifyListeners();
   }
 

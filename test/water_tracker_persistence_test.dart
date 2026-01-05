@@ -35,5 +35,14 @@ void main() {
       await newTracker.loadSettings();
       expect(newTracker.streakCount, 7);
     });
+
+    test('Saves and loads reminders enabled', () async {
+      final tracker = WaterTracker();
+      await tracker.setRemindersEnabled(false);
+      
+      final newTracker = WaterTracker();
+      await newTracker.loadSettings();
+      expect(newTracker.remindersEnabled, false);
+    });
   });
 }
