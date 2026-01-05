@@ -137,18 +137,31 @@ class MandalaPainter extends CustomPainter {
   }
 
   void _drawArtisticLayer(Canvas canvas, Offset center, double radius, int petals, Color color, int index) {
+    // Use a gradient for the stroke to make it look "glowing" or dynamic
+    final rect = Rect.fromCircle(center: center, radius: radius + 10);
+    final gradient = SweepGradient(
+      colors: [
+        color.withOpacity(0.0),
+        color,
+        color.withOpacity(0.5),
+        color,
+        color.withOpacity(0.0),
+      ],
+      stops: const [0.0, 0.25, 0.5, 0.75, 1.0],
+      transform: GradientRotation(index * 0.5), // Rotate gradient per layer
+    );
+
     final paint = Paint()
-      ..color = color
+      ..shader = gradient.createShader(rect)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 3.0; // Bold strokes
+      ..strokeWidth = index % 2 == 0 ? 4.0 : 2.0 // Alternating line weights
+      ..strokeCap = StrokeCap.round;
 
     final fillPaint = Paint()
-      ..color = color.withOpacity(0.2)
+      ..color = color.withOpacity(0.15)
       ..style = PaintingStyle.fill;
 
     final angleStep = (2 * pi) / petals;
-    
-    // Shift rotation for alternating layers for artistic effect
     final rotationOffset = index % 2 == 0 ? 0.0 : (angleStep / 2);
 
     final path = Path();
@@ -161,33 +174,53 @@ class MandalaPainter extends CustomPainter {
         center.dy + radius * sin(angle),
       );
 
-      // Draw stylized petal/geometry
       if (index % 3 == 0) {
-        // Dot layer
-        canvas.drawCircle(point, 6.0, fillPaint);
-        canvas.drawCircle(point, 6.0, paint..style = PaintingStyle.stroke);
+        // Star/Diamond shape
+        final nextAngle = angle + (angleStep / 2);
+        final innerPoint = Offset(
+          center.dx + (radius * 0.8) * cos(nextAngle),
+          center.dy + (radius * 0.8) * sin(nextAngle),
+        );
+        
+        if (i == 0) path.moveTo(point.dx, point.dy);
+        path.lineTo(innerPoint.dx, innerPoint.dy);
+        
+        // Draw decorative dots at tips
+        canvas.drawCircle(point, 5.0, fillPaint..color = color.withOpacity(0.8));
       } else if (index % 3 == 1) {
-        // Arc layer connecting points
+        // Lotus Petals
         final nextAngle = ((i + 1) * angleStep) + rotationOffset;
         final nextPoint = Offset(
           center.dx + radius * cos(nextAngle),
           center.dy + radius * sin(nextAngle),
         );
-        // Quadratic bezier for petal shape
         final controlPoint = Offset(
-          center.dx + (radius * 1.2) * cos(angle + angleStep / 2),
-          center.dy + (radius * 1.2) * sin(angle + angleStep / 2),
+          center.dx + (radius * 1.3) * cos(angle + angleStep / 2),
+          center.dy + (radius * 1.3) * sin(angle + angleStep / 2),
         );
-        path.moveTo(point.dx, point.dy);
+        
+        if (i == 0) path.moveTo(point.dx, point.dy);
         path.quadraticBezierTo(controlPoint.dx, controlPoint.dy, nextPoint.dx, nextPoint.dy);
+        
+        // Fill the petal
+        final petalPath = Path()
+          ..moveTo(point.dx, point.dy)
+          ..quadraticBezierTo(controlPoint.dx, controlPoint.dy, nextPoint.dx, nextPoint.dy)
+          ..close();
+        canvas.drawPath(petalPath, fillPaint);
       } else {
-        // Spikes
-        canvas.drawLine(center, point, paint..strokeWidth = 1.5);
-        canvas.drawCircle(point, 4.0, paint..style = PaintingStyle.fill);
+        // Geometric lines/rays
+        canvas.drawLine(center, point, paint..strokeWidth = 1.0);
+        canvas.drawCircle(point, 3.0, paint..style = PaintingStyle.fill..color = color);
       }
     }
 
-    if (index % 3 == 1) {
+    if (index % 3 == 0) {
+      path.close();
+      canvas.drawPath(path, paint..style = PaintingStyle.stroke);
+      canvas.drawPath(path, fillPaint);
+    } else if (index % 3 == 1) {
+      // Petals are already drawn in loop mostly, but stroke the outline
       canvas.drawPath(path, paint..style = PaintingStyle.stroke);
     }
   }
