@@ -18,7 +18,7 @@ This plan outlines the steps for building the Minimum Viable Product (MVP) for t
     -   [x] Subtask: Implement the initial static layout for the Main Tracking Screen, including placeholders for the circular progress indicator, intake text, settings button, and streak visualization.
 -   [x] Task: Conductor - User Manual Verification 'Project Setup & Core UI Foundation' (Protocol in workflow.md) d62fdb2
 
-## Phase 2: Interactive Water Tracking & Goal Management [checkpoint: 7a1b4b5]
+## Phase 2: Interactive Water Tracking & Goal Management [checkpoint: 112580c]
 
 -   [x] Task: Implement Circular Progress Indicator and Intake Display d0a3553
     -   [x] Subtask: Write tests for circular progress indicator rendering based on water intake and goal.
