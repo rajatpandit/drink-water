@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class WaterTracker extends ChangeNotifier {
   static const String _keyIntake = 'water_intake';
   static const String _keyGoal = 'water_goal';
+  static const String _keyNextDayGoal = 'water_next_day_goal';
   static const String _keyStreak = 'water_streak';
   static const String _keyLastDate = 'water_last_date';
   static const String _keyGoalReachedToday = 'water_goal_reached_today';
@@ -12,6 +13,7 @@ class WaterTracker extends ChangeNotifier {
 
   int _currentIntake = 0;
   int _dailyGoal = 8;
+  int _nextDayGoal = 0;
   int _streakCount = 0;
   int _visualSeed = 0;
   bool _isGoalReachedToday = false;
@@ -32,7 +34,7 @@ class WaterTracker extends ChangeNotifier {
   int get visualSeed => _visualSeed;
   bool get remindersEnabled => _remindersEnabled;
 
-  double get progress => _currentIntake / _dailyGoal;
+  double get progress => _dailyGoal > 0 ? _currentIntake / _dailyGoal : 0.0;
 
   bool get isGoalReached => _currentIntake >= _dailyGoal;
 
@@ -40,6 +42,7 @@ class WaterTracker extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     _currentIntake = prefs.getInt(_keyIntake) ?? 0;
     _dailyGoal = prefs.getInt(_keyGoal) ?? 8;
+    _nextDayGoal = prefs.getInt(_keyNextDayGoal) ?? 0;
     _streakCount = prefs.getInt(_keyStreak) ?? 0;
     _isGoalReachedToday = prefs.getBool(_keyGoalReachedToday) ?? false;
     _remindersEnabled = prefs.getBool(_keyReminders) ?? true;
@@ -55,6 +58,14 @@ class WaterTracker extends ChangeNotifier {
     final todayStr = DateTime.now().toIso8601String().split('T')[0];
     
     if (lastDateStr != null && lastDateStr != todayStr) {
+      // Apply pending goal change if any
+      if (_nextDayGoal > 0) {
+        _dailyGoal = _nextDayGoal;
+        await prefs.setInt(_keyGoal, _dailyGoal);
+        await prefs.setInt(_keyNextDayGoal, 0); // Clear pending
+        _nextDayGoal = 0;
+      }
+
       // Check if goal was reached yesterday to maintain streak
       if (!_isGoalReachedToday) {
         _streakCount = 0; // Reset streak if goal wasn't reached yesterday
@@ -81,6 +92,7 @@ class WaterTracker extends ChangeNotifier {
   }
 
   Future<void> incrementIntake() async {
+    // Check against the *active* daily goal
     if (_currentIntake < _dailyGoal) {
       _currentIntake++;
       final prefs = await SharedPreferences.getInstance();
@@ -111,9 +123,25 @@ class WaterTracker extends ChangeNotifier {
   }
 
   Future<void> setDailyGoal(int goal) async {
-    _dailyGoal = goal;
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(_keyGoal, _dailyGoal);
+    
+    // Logic: If new goal is less than current intake, postpone it.
+    // Otherwise, apply immediately.
+    if (goal < _currentIntake) {
+      // Defer to next day
+      _nextDayGoal = goal;
+      await prefs.setInt(_keyNextDayGoal, goal);
+      // Do NOT update _dailyGoal now
+    } else {
+      // Apply immediately
+      _dailyGoal = goal;
+      await prefs.setInt(_keyGoal, _dailyGoal);
+      // If we are applying immediately, clear pending
+      if (_nextDayGoal > 0) {
+        _nextDayGoal = 0;
+        await prefs.setInt(_keyNextDayGoal, 0);
+      }
+    }
     notifyListeners();
   }
 

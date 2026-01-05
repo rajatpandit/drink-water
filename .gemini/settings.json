@@ -1,0 +1,12 @@
+{
+  "general": {
+    "previewFeatures": true,
+    "disableAutoUpdate": true,
+    "enablePromptCompletion": true
+  },
+  "security": {
+    "folderTrust": {
+      "enabled": true
+    }
+  }
+}
