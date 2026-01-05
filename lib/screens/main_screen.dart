@@ -62,6 +62,8 @@ class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateM
               height: 320,
               child: StreakMandala(
                 streakCount: tracker.streakCount,
+                currentIntake: tracker.currentIntake,
+                dailyGoal: tracker.dailyGoal,
                 size: 320,
               ),
             ),

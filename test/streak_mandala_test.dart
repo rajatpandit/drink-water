@@ -8,7 +8,11 @@ void main() {
       const MaterialApp(
         home: Scaffold(
           body: Center(
-            child: StreakMandala(streakCount: 5),
+            child: StreakMandala(
+              streakCount: 5,
+              currentIntake: 2,
+              dailyGoal: 8,
+            ),
           ),
         ),
       ),
@@ -18,8 +22,8 @@ void main() {
     expect(find.byType(CustomPaint), findsWidgets);
   });
 
-  testWidgets('StreakMandala updates when streakCount changes', (WidgetTester tester) async {
-    int streak = 5;
+  testWidgets('StreakMandala updates when intake changes', (WidgetTester tester) async {
+    int intake = 2;
     
     await tester.pumpWidget(
       StatefulBuilder(
@@ -29,10 +33,14 @@ void main() {
               body: Center(
                 child: Column(
                   children: [
-                    StreakMandala(streakCount: streak),
+                    StreakMandala(
+                      streakCount: 5,
+                      currentIntake: intake,
+                      dailyGoal: 8,
+                    ),
                     ElevatedButton(
-                      onPressed: () => setState(() => streak = 10),
-                      child: const Text('Update Streak'),
+                      onPressed: () => setState(() => intake = 3),
+                      child: const Text('Drink Water'),
                     ),
                   ],
                 ),
@@ -45,7 +53,7 @@ void main() {
 
     expect(find.byType(StreakMandala), findsOneWidget);
     
-    await tester.tap(find.text('Update Streak'));
+    await tester.tap(find.text('Drink Water'));
     await tester.pump();
     
     // Check that it still exists after update
