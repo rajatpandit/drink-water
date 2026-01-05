@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart'; // Import go_router
-import 'package:water/screens/main_screen.dart'; // Import real screens
-import 'package:water/screens/settings_screen.dart'; // Import real screens
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+import 'package:water/models/water_tracker.dart';
+import 'package:water/screens/main_screen.dart';
+import 'package:water/screens/settings_screen.dart';
 
 void main() {
   group('App Navigation Tests', () {
@@ -27,9 +29,14 @@ void main() {
 
     testWidgets('MainApp builds and shows MainScreen initially', (WidgetTester tester) async {
       final router = createRouter();
-      await tester.pumpWidget(MaterialApp.router(
-        routerConfig: router,
-      ));
+      await tester.pumpWidget(
+        ChangeNotifierProvider(
+          create: (_) => WaterTracker(),
+          child: MaterialApp.router(
+            routerConfig: router,
+          ),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Water Tracker'), findsOneWidget);
@@ -39,9 +46,14 @@ void main() {
 
     testWidgets('Can navigate from MainScreen to SettingsScreen', (WidgetTester tester) async {
       final router = createRouter();
-      await tester.pumpWidget(MaterialApp.router(
-        routerConfig: router,
-      ));
+      await tester.pumpWidget(
+        ChangeNotifierProvider(
+          create: (_) => WaterTracker(),
+          child: MaterialApp.router(
+            routerConfig: router,
+          ),
+        ),
+      );
       await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const Key('settings_button')));
@@ -53,9 +65,14 @@ void main() {
 
     testWidgets('Can navigate from SettingsScreen back to MainScreen', (WidgetTester tester) async {
       final router = createRouter();
-      await tester.pumpWidget(MaterialApp.router(
-        routerConfig: router,
-      ));
+      await tester.pumpWidget(
+        ChangeNotifierProvider(
+          create: (_) => WaterTracker(),
+          child: MaterialApp.router(
+            routerConfig: router,
+          ),
+        ),
+      );
       await tester.pumpAndSettle();
 
       // Navigate to SettingsScreen first

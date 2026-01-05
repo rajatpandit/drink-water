@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+import 'package:water/models/water_tracker.dart';
 import 'package:water/screens/main_screen.dart';
 
 void main() {
   testWidgets('MainScreen has key UI elements', (WidgetTester tester) async {
-    await tester.pumpWidget(const MaterialApp(home: MainScreen()));
+    await tester.pumpWidget(
+      ChangeNotifierProvider(
+        create: (_) => WaterTracker(),
+        child: const MaterialApp(home: MainScreen()),
+      ),
+    );
 
     // Check for Circular Progress Placeholder
     expect(find.byKey(const Key('circular_progress_placeholder')), findsOneWidget);

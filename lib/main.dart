@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+import 'package:water/models/water_tracker.dart';
 import 'package:water/screens/main_screen.dart';
 import 'package:water/screens/settings_screen.dart';
 
 void main() {
-  runApp(const MainApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => WaterTracker(),
+      child: const MainApp(),
+    ),
+  );
 }
 
 final GoRouter _router = GoRouter(
