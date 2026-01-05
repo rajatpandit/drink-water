@@ -60,6 +60,7 @@ class _StreakMandalaState extends State<StreakMandala> with SingleTickerProvider
 
   @override
   Widget build(BuildContext context) {
+    final brightness = Theme.of(context).brightness;
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
@@ -72,6 +73,7 @@ class _StreakMandalaState extends State<StreakMandala> with SingleTickerProvider
               currentIntake: widget.currentIntake,
               dailyGoal: widget.dailyGoal,
               visualSeed: widget.visualSeed,
+              brightness: brightness,
             ),
           ),
         );
@@ -85,31 +87,45 @@ class MandalaPainter extends CustomPainter {
   final int currentIntake;
   final int dailyGoal;
   final int visualSeed;
+  final Brightness brightness;
 
   MandalaPainter({
     required this.streakCount,
     required this.currentIntake,
     required this.dailyGoal,
     required this.visualSeed,
+    required this.brightness,
   });
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
     final maxRadius = size.width / 2;
-    // Clear zone for the central water indicator (reduced size)
-    final innerRadius = maxRadius * 0.4; 
+    // Area clear for the central water indicator (reduced further for 150 circle)
+    final innerRadius = maxRadius * 0.35; 
 
     final random = Random(visualSeed);
 
-    final List<Color> palette = [
-      Colors.deepOrangeAccent,
-      Colors.amber,
-      Colors.teal,
-      Colors.purpleAccent,
-      Colors.pinkAccent,
-      Colors.cyan,
-    ];
+    final isDark = brightness == Brightness.dark;
+
+    // Palette: Bold & Colorful - Adjusted for theme
+    final List<Color> palette = isDark 
+      ? [
+          Colors.cyanAccent,
+          Colors.orangeAccent,
+          Colors.pinkAccent,
+          Colors.lightGreenAccent,
+          Colors.purpleAccent,
+          Colors.yellowAccent,
+        ]
+      : [
+          Colors.blue.shade700,
+          Colors.orange.shade700,
+          Colors.pink.shade700,
+          Colors.teal.shade700,
+          Colors.deepPurple.shade700,
+          Colors.amber.shade800,
+        ];
 
     int totalSteps = dailyGoal > 0 ? dailyGoal : 1;
     
@@ -119,11 +135,9 @@ class MandalaPainter extends CustomPainter {
       double progress = (i + 1) / totalSteps;
       double layerRadius = innerRadius + (maxRadius - innerRadius) * progress;
       
-      // Randomness derived from seed but consistent for each layer index
-      // We advance the random state deterministically
       double radiusVariation = random.nextDouble() * 15.0; 
       int petals = 8 + (streakCount % 8) + (i * 2);
-      Color layerColor = palette[i % palette.length].withOpacity(0.7);
+      Color layerColor = palette[i % palette.length].withOpacity(isDark ? 0.8 : 0.6);
       
       _drawArtisticLayer(canvas, center, layerRadius + radiusVariation, petals, layerColor, i, random);
     }

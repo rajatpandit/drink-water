@@ -79,21 +79,21 @@ class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateM
                   key: const Key('circular_progress_tap_area'),
                   onTap: () => _onTap(tracker),
                   child: SizedBox(
-                    width: 180, // Reduced from 240
-                    height: 180, // Reduced from 240
+                    width: 150, // Reduced from 180
+                    height: 150, // Reduced from 180
                     child: LiquidCircularProgressIndicator(
                       key: const Key('liquid_progress_indicator'),
                       value: tracker.progress,
                       valueColor: const AlwaysStoppedAnimation(Colors.blue),
                       backgroundColor: Colors.white,
                       borderColor: Colors.blue.shade100,
-                      borderWidth: 4.0,
+                      borderWidth: 3.0,
                       direction: Axis.vertical,
                       center: Text(
                         '${tracker.currentIntake} / ${tracker.dailyGoal}',
                         key: const Key('intake_text_placeholder'),
                         style: const TextStyle(
-                          fontSize: 18,
+                          fontSize: 16,
                           fontWeight: FontWeight.bold,
                           color: Colors.black87,
                         ),

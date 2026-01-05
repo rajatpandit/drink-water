@@ -7,7 +7,7 @@ class AppTheme {
   static const Color softYellow = Color(0xFFFFF5BA); // Pastel Yellow
   static const Color palePurple = Color(0xFFE6E6FA); // Pastel Purple
   static const Color softBlue = Color(0xFFAEC6CF); // Pastel Blue
-  static const Color cream = Color(0xFFFDFDD0); // Cream White
+  static const Color cream = Color(0xFFFAF9F6); // Clean Off-White
 
   static ThemeData get lightTheme {
     return ThemeData(
@@ -28,7 +28,7 @@ class AppTheme {
         elevation: 0,
         centerTitle: true,
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: Colors.white,
         elevation: 2,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -55,7 +55,7 @@ class AppTheme {
         elevation: 0,
         centerTitle: true,
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: const Color(0xFF1E1E1E),
         elevation: 2,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
