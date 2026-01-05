@@ -18,22 +18,22 @@ This plan outlines the steps for building the Minimum Viable Product (MVP) for t
     -   [x] Subtask: Implement the initial static layout for the Main Tracking Screen, including placeholders for the circular progress indicator, intake text, settings button, and streak visualization.
 -   [x] Task: Conductor - User Manual Verification 'Project Setup & Core UI Foundation' (Protocol in workflow.md) d62fdb2
 
-## Phase 2: Interactive Water Tracking & Goal Management
+## Phase 2: Interactive Water Tracking & Goal Management [checkpoint: 7a1b4b5]
 
 -   [x] Task: Implement Circular Progress Indicator and Intake Display d0a3553
     -   [x] Subtask: Write tests for circular progress indicator rendering based on water intake and goal.
     -   [x] Subtask: Implement the circular progress indicator.
     -   [x] Subtask: Write tests for intake text display updating with water intake and goal.
     -   [x] Subtask: Implement the intake text display (e.g., "3 / 8 glasses").
--   [~] Task: Implement Interactive Water Logging
+-   [x] Task: Implement Interactive Water Logging 7a1b4b5
     -   [x] Subtask: Write tests for tap interaction incrementing water intake.
     -   [x] Subtask: Implement tap gesture detection on the circular progress indicator.
-    -   [ ] Subtask: Write tests for fluid animation trigger on tap.
-    -   [ ] Subtask: Implement a placeholder fluid/splashing animation on tap.
--   [ ] Task: Implement Goal Completion Feedback
-    -   [ ] Subtask: Write tests for confetti splash triggering on goal completion.
-    -   [ ] Subtask: Implement the confetti splash animation upon reaching the daily goal.
--   [ ] Task: Conductor - User Manual Verification 'Interactive Water Tracking & Goal Management' (Protocol in workflow.md)
+    -   [x] Subtask: Write tests for fluid animation trigger on tap.
+    -   [x] Subtask: Implement a placeholder fluid/splashing animation on tap.
+-   [x] Task: Implement Goal Completion Feedback 7a1b4b5
+    -   [x] Subtask: Write tests for confetti splash triggering on goal completion.
+    -   [x] Subtask: Implement the confetti splash animation upon reaching the daily goal.
+-   [x] Task: Conductor - User Manual Verification 'Interactive Water Tracking & Goal Management' (Protocol in workflow.md) 7a1b4b5
 
 ## Phase 3: Streak Visualization & Data Persistence
 
