@@ -4,7 +4,7 @@ This plan outlines the steps for building the Minimum Viable Product (MVP) for t
 
 ---
 
-## Phase 1: Project Setup & Core UI Foundation
+## Phase 1: Project Setup & Core UI Foundation [checkpoint: d62fdb2]
 
 -   [x] Task: Conductor - Set up Flutter project 0595dd7
     -   [x] Subtask: Initialize a new Flutter project for web and Android.
@@ -16,7 +16,7 @@ This plan outlines the steps for building the Minimum Viable Product (MVP) for t
 -   [x] Task: Implement Main Tracking Screen static layout 1c5ac70
     -   [x] Subtask: Write tests for presence of key UI elements on MainScreen (circular progress placeholder, text display placeholder, settings button placeholder, streak visualization placeholder).
     -   [x] Subtask: Implement the initial static layout for the Main Tracking Screen, including placeholders for the circular progress indicator, intake text, settings button, and streak visualization.
--   [ ] Task: Conductor - User Manual Verification 'Project Setup & Core UI Foundation' (Protocol in workflow.md)
+-   [x] Task: Conductor - User Manual Verification 'Project Setup & Core UI Foundation' (Protocol in workflow.md) d62fdb2
 
 ## Phase 2: Interactive Water Tracking & Goal Management
 
