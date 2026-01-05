@@ -78,25 +78,70 @@ class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateM
                 GestureDetector(
                   key: const Key('circular_progress_tap_area'),
                   onTap: () => _onTap(tracker),
-                  child: SizedBox(
-                    width: 150, // Reduced from 180
-                    height: 150, // Reduced from 180
-                    child: LiquidCircularProgressIndicator(
-                      key: const Key('liquid_progress_indicator'),
-                      value: tracker.progress,
-                      valueColor: const AlwaysStoppedAnimation(Colors.blue),
-                      backgroundColor: Colors.white,
-                      borderColor: Colors.blue.shade100,
-                      borderWidth: 3.0,
-                      direction: Axis.vertical,
-                      center: Text(
-                        '${tracker.currentIntake} / ${tracker.dailyGoal}',
-                        key: const Key('intake_text_placeholder'),
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
+                  child: Container(
+                    width: 150,
+                    height: 150,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.blue.withOpacity(0.3),
+                          blurRadius: 20,
+                          spreadRadius: 5,
+                          offset: const Offset(0, 10),
                         ),
+                        BoxShadow(
+                          color: Colors.white.withOpacity(0.5),
+                          blurRadius: 10,
+                          spreadRadius: -5,
+                          offset: const Offset(-5, -5),
+                        ),
+                      ],
+                    ),
+                    child: ClipOval(
+                      child: Stack(
+                        children: [
+                          LiquidCircularProgressIndicator(
+                            key: const Key('liquid_progress_indicator'),
+                            value: tracker.progress,
+                            valueColor: const AlwaysStoppedAnimation(Colors.blue),
+                            backgroundColor: Colors.white,
+                            borderColor: Colors.transparent, // Border handled by container/glass effect
+                            borderWidth: 0.0,
+                            direction: Axis.vertical,
+                            center: Text(
+                              '${tracker.currentIntake} / ${tracker.dailyGoal}',
+                              key: const Key('intake_text_placeholder'),
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black87,
+                              ),
+                            ),
+                          ),
+                          // Glassy overlay
+                          IgnorePointer(
+                            child: Container(
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                gradient: LinearGradient(
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                  colors: [
+                                    Colors.white.withOpacity(0.4),
+                                    Colors.white.withOpacity(0.1),
+                                    Colors.white.withOpacity(0.0),
+                                  ],
+                                  stops: const [0.0, 0.4, 1.0],
+                                ),
+                                border: Border.all(
+                                  color: Colors.white.withOpacity(0.5),
+                                  width: 2.0,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
