@@ -12,6 +12,7 @@ void main() {
               streakCount: 5,
               currentIntake: 2,
               dailyGoal: 8,
+              visualSeed: 12345,
             ),
           ),
         ),
@@ -37,6 +38,7 @@ void main() {
                       streakCount: 5,
                       currentIntake: intake,
                       dailyGoal: 8,
+                      visualSeed: 12345,
                     ),
                     ElevatedButton(
                       onPressed: () => setState(() => intake = 3),
@@ -56,7 +58,6 @@ void main() {
     await tester.tap(find.text('Drink Water'));
     await tester.pump();
     
-    // Check that it still exists after update
     expect(find.byType(StreakMandala), findsOneWidget);
   });
 }

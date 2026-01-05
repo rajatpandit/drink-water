@@ -55,21 +55,22 @@ class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateM
       ),
       body: Stack(
         children: [
-          // Aura Layer (Mandala)
+          // Aura Layer (Mandala) - Centered
           Center(
             child: SizedBox(
-              width: 320, // Slightly larger than water circle
+              width: 320,
               height: 320,
               child: StreakMandala(
                 streakCount: tracker.streakCount,
                 currentIntake: tracker.currentIntake,
                 dailyGoal: tracker.dailyGoal,
+                visualSeed: tracker.visualSeed,
                 size: 320,
               ),
             ),
           ),
           
-          // Foreground Layer (Water Circle)
+          // Foreground Layer (Water Circle) - Centered
           Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -78,21 +79,21 @@ class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateM
                   key: const Key('circular_progress_tap_area'),
                   onTap: () => _onTap(tracker),
                   child: SizedBox(
-                    width: 240,
-                    height: 240,
+                    width: 180, // Reduced from 240
+                    height: 180, // Reduced from 240
                     child: LiquidCircularProgressIndicator(
                       key: const Key('liquid_progress_indicator'),
                       value: tracker.progress,
                       valueColor: const AlwaysStoppedAnimation(Colors.blue),
                       backgroundColor: Colors.white,
                       borderColor: Colors.blue.shade100,
-                      borderWidth: 5.0,
+                      borderWidth: 4.0,
                       direction: Axis.vertical,
                       center: Text(
-                        '${tracker.currentIntake} / ${tracker.dailyGoal} glasses',
+                        '${tracker.currentIntake} / ${tracker.dailyGoal}',
                         key: const Key('intake_text_placeholder'),
                         style: const TextStyle(
-                          fontSize: 20,
+                          fontSize: 18,
                           fontWeight: FontWeight.bold,
                           color: Colors.black87,
                         ),
@@ -100,7 +101,7 @@ class _MainScreenState extends State<MainScreen> with SingleTickerProviderStateM
                     ),
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 48), // Increased spacing
                 // Secondary Info Card
                 AnimatedOpacity(
                   duration: const Duration(seconds: 3),

@@ -22,17 +22,17 @@ void main() {
     );
 
     // Initial state
-    expect(find.text('0 / 2 glasses'), findsOneWidget);
+    expect(find.text('0 / 2'), findsOneWidget);
 
     // Tap to increment
     await tester.tap(find.byKey(const Key('circular_progress_tap_area')));
     await tester.pump();
-    expect(find.text('1 / 2 glasses'), findsOneWidget);
+    expect(find.text('1 / 2'), findsOneWidget);
 
     // Tap again to reach goal
     await tester.tap(find.byKey(const Key('circular_progress_tap_area')));
     await tester.pump();
-    expect(find.text('2 / 2 glasses'), findsOneWidget);
+    expect(find.text('2 / 2'), findsOneWidget);
 
     // Verify confetti widget is present
     expect(find.byType(ConfettiWidget), findsOneWidget);
@@ -46,6 +46,6 @@ void main() {
     // Tap again, should NOT increment further
     await tester.tap(find.byKey(const Key('circular_progress_tap_area')));
     await tester.pump();
-    expect(find.text('2 / 2 glasses'), findsOneWidget);
+    expect(find.text('2 / 2'), findsOneWidget);
   });
 }

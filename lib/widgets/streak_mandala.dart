@@ -5,6 +5,7 @@ class StreakMandala extends StatefulWidget {
   final int streakCount;
   final int currentIntake;
   final int dailyGoal;
+  final int visualSeed;
   final double size;
 
   const StreakMandala({
@@ -12,6 +13,7 @@ class StreakMandala extends StatefulWidget {
     required this.streakCount,
     required this.currentIntake,
     required this.dailyGoal,
+    required this.visualSeed,
     this.size = 300.0,
   });
 
@@ -27,7 +29,7 @@ class _StreakMandalaState extends State<StreakMandala> with SingleTickerProvider
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 10),
+      duration: const Duration(seconds: 30), // Slower rotation
     );
     _checkGoal();
   }
@@ -46,7 +48,6 @@ class _StreakMandalaState extends State<StreakMandala> with SingleTickerProvider
     } else {
       if (_controller.isAnimating) {
         _controller.stop();
-        _controller.reset();
       }
     }
   }
@@ -70,6 +71,7 @@ class _StreakMandalaState extends State<StreakMandala> with SingleTickerProvider
               streakCount: widget.streakCount,
               currentIntake: widget.currentIntake,
               dailyGoal: widget.dailyGoal,
+              visualSeed: widget.visualSeed,
             ),
           ),
         );
@@ -82,21 +84,24 @@ class MandalaPainter extends CustomPainter {
   final int streakCount;
   final int currentIntake;
   final int dailyGoal;
+  final int visualSeed;
 
   MandalaPainter({
     required this.streakCount,
     required this.currentIntake,
     required this.dailyGoal,
+    required this.visualSeed,
   });
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
     final maxRadius = size.width / 2;
-    // Area clear for the central water indicator
-    final innerRadius = maxRadius * 0.45; 
+    // Clear zone for the central water indicator (reduced size)
+    final innerRadius = maxRadius * 0.4; 
 
-    // Palette: Bold & Colorful
+    final random = Random(visualSeed);
+
     final List<Color> palette = [
       Colors.deepOrangeAccent,
       Colors.amber,
@@ -106,59 +111,40 @@ class MandalaPainter extends CustomPainter {
       Colors.cyan,
     ];
 
-    // Determine total layers based on goal (or streak if we want infinite growth)
-    // Here we map 1 intake = 1 layer expansion or complexity step
     int totalSteps = dailyGoal > 0 ? dailyGoal : 1;
     
-    // Draw background guide (faint)
-    final guidePaint = Paint()
-      ..color = Colors.grey.withOpacity(0.1)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1;
-    canvas.drawCircle(center, maxRadius, guidePaint);
-
-    // Draw active layers based on currentIntake
     for (int i = 0; i < currentIntake; i++) {
-      if (i >= totalSteps) break; // Cap visualization at goal usually, or let it overflow
+      if (i >= totalSteps) break;
 
       double progress = (i + 1) / totalSteps;
-      
-      // Radius expands outward
       double layerRadius = innerRadius + (maxRadius - innerRadius) * progress;
       
-      // Complexity (petals) increases with streak
-      int petals = 8 + (streakCount % 12) + (i * 2);
+      // Randomness derived from seed but consistent for each layer index
+      // We advance the random state deterministically
+      double radiusVariation = random.nextDouble() * 15.0; 
+      int petals = 8 + (streakCount % 8) + (i * 2);
+      Color layerColor = palette[i % palette.length].withOpacity(0.7);
       
-      // Color cycles through palette
-      Color layerColor = palette[i % palette.length].withOpacity(0.8);
-      
-      _drawArtisticLayer(canvas, center, layerRadius, petals, layerColor, i);
+      _drawArtisticLayer(canvas, center, layerRadius + radiusVariation, petals, layerColor, i, random);
     }
   }
 
-  void _drawArtisticLayer(Canvas canvas, Offset center, double radius, int petals, Color color, int index) {
-    // Use a gradient for the stroke to make it look "glowing" or dynamic
+  void _drawArtisticLayer(Canvas canvas, Offset center, double radius, int petals, Color color, int index, Random random) {
     final rect = Rect.fromCircle(center: center, radius: radius + 10);
     final gradient = SweepGradient(
-      colors: [
-        color.withOpacity(0.0),
-        color,
-        color.withOpacity(0.5),
-        color,
-        color.withOpacity(0.0),
-      ],
+      colors: [color.withOpacity(0.0), color, color.withOpacity(0.5), color, color.withOpacity(0.0)],
       stops: const [0.0, 0.25, 0.5, 0.75, 1.0],
-      transform: GradientRotation(index * 0.5), // Rotate gradient per layer
+      transform: GradientRotation(index * 0.5),
     );
 
     final paint = Paint()
       ..shader = gradient.createShader(rect)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = index % 2 == 0 ? 4.0 : 2.0 // Alternating line weights
+      ..strokeWidth = index % 2 == 0 ? 3.0 : 1.5
       ..strokeCap = StrokeCap.round;
 
     final fillPaint = Paint()
-      ..color = color.withOpacity(0.15)
+      ..color = color.withOpacity(0.1)
       ..style = PaintingStyle.fill;
 
     final angleStep = (2 * pi) / petals;
@@ -167,50 +153,33 @@ class MandalaPainter extends CustomPainter {
     final path = Path();
 
     for (int i = 0; i < petals; i++) {
-      final angle = (i * angleStep) + rotationOffset;
+      // Add a bit of jitter/randomness to the angle and radius per petal
+      // This is "retained" because Random(visualSeed) produces the same sequence
+      double jitter = (random.nextDouble() - 0.5) * 0.1; 
+      double radiusJitter = (random.nextDouble() - 0.5) * 10.0;
+      
+      final angle = (i * angleStep) + rotationOffset + jitter;
+      final currentRadius = radius + radiusJitter;
       
       final point = Offset(
-        center.dx + radius * cos(angle),
-        center.dy + radius * sin(angle),
+        center.dx + currentRadius * cos(angle),
+        center.dy + currentRadius * sin(angle),
       );
 
       if (index % 3 == 0) {
-        // Star/Diamond shape
         final nextAngle = angle + (angleStep / 2);
-        final innerPoint = Offset(
-          center.dx + (radius * 0.8) * cos(nextAngle),
-          center.dy + (radius * 0.8) * sin(nextAngle),
-        );
-        
+        final innerPoint = Offset(center.dx + (currentRadius * 0.85) * cos(nextAngle), center.dy + (currentRadius * 0.85) * sin(nextAngle));
         if (i == 0) path.moveTo(point.dx, point.dy);
         path.lineTo(innerPoint.dx, innerPoint.dy);
-        
-        // Draw decorative dots at tips
-        canvas.drawCircle(point, 5.0, fillPaint..color = color.withOpacity(0.8));
+        canvas.drawCircle(point, 4.0, fillPaint..color = color.withOpacity(0.6));
       } else if (index % 3 == 1) {
-        // Lotus Petals
         final nextAngle = ((i + 1) * angleStep) + rotationOffset;
-        final nextPoint = Offset(
-          center.dx + radius * cos(nextAngle),
-          center.dy + radius * sin(nextAngle),
-        );
-        final controlPoint = Offset(
-          center.dx + (radius * 1.3) * cos(angle + angleStep / 2),
-          center.dy + (radius * 1.3) * sin(angle + angleStep / 2),
-        );
-        
+        final nextPoint = Offset(center.dx + currentRadius * cos(nextAngle), center.dy + currentRadius * sin(nextAngle));
+        final controlPoint = Offset(center.dx + (currentRadius * (1.2 + random.nextDouble() * 0.2)) * cos(angle + angleStep / 2), center.dy + (currentRadius * (1.2 + random.nextDouble() * 0.2)) * sin(angle + angleStep / 2));
         if (i == 0) path.moveTo(point.dx, point.dy);
         path.quadraticBezierTo(controlPoint.dx, controlPoint.dy, nextPoint.dx, nextPoint.dy);
-        
-        // Fill the petal
-        final petalPath = Path()
-          ..moveTo(point.dx, point.dy)
-          ..quadraticBezierTo(controlPoint.dx, controlPoint.dy, nextPoint.dx, nextPoint.dy)
-          ..close();
-        canvas.drawPath(petalPath, fillPaint);
       } else {
-        // Geometric lines/rays
-        canvas.drawLine(center, point, paint..strokeWidth = 1.0);
+        canvas.drawLine(center, point, paint..strokeWidth = 0.8);
         canvas.drawCircle(point, 3.0, paint..style = PaintingStyle.fill..color = color);
       }
     }
@@ -218,9 +187,7 @@ class MandalaPainter extends CustomPainter {
     if (index % 3 == 0) {
       path.close();
       canvas.drawPath(path, paint..style = PaintingStyle.stroke);
-      canvas.drawPath(path, fillPaint);
     } else if (index % 3 == 1) {
-      // Petals are already drawn in loop mostly, but stroke the outline
       canvas.drawPath(path, paint..style = PaintingStyle.stroke);
     }
   }
@@ -229,6 +196,7 @@ class MandalaPainter extends CustomPainter {
   bool shouldRepaint(covariant MandalaPainter oldDelegate) {
     return oldDelegate.currentIntake != currentIntake ||
            oldDelegate.streakCount != streakCount ||
-           oldDelegate.dailyGoal != dailyGoal;
+           oldDelegate.dailyGoal != dailyGoal ||
+           oldDelegate.visualSeed != visualSeed;
   }
 }

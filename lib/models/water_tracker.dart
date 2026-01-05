@@ -8,10 +8,12 @@ class WaterTracker extends ChangeNotifier {
   static const String _keyLastDate = 'water_last_date';
   static const String _keyGoalReachedToday = 'water_goal_reached_today';
   static const String _keyReminders = 'water_reminders';
+  static const String _keyVisualSeed = 'water_visual_seed';
 
   int _currentIntake = 0;
   int _dailyGoal = 8;
   int _streakCount = 0;
+  int _visualSeed = 0;
   bool _isGoalReachedToday = false;
   bool _remindersEnabled = true;
 
@@ -27,6 +29,7 @@ class WaterTracker extends ChangeNotifier {
   int get currentIntake => _currentIntake;
   int get dailyGoal => _dailyGoal;
   int get streakCount => _streakCount;
+  int get visualSeed => _visualSeed;
   bool get remindersEnabled => _remindersEnabled;
 
   double get progress => _currentIntake / _dailyGoal;
@@ -40,6 +43,12 @@ class WaterTracker extends ChangeNotifier {
     _streakCount = prefs.getInt(_keyStreak) ?? 0;
     _isGoalReachedToday = prefs.getBool(_keyGoalReachedToday) ?? false;
     _remindersEnabled = prefs.getBool(_keyReminders) ?? true;
+    _visualSeed = prefs.getInt(_keyVisualSeed) ?? 0;
+
+    if (_visualSeed == 0) {
+      _visualSeed = DateTime.now().millisecondsSinceEpoch;
+      await prefs.setInt(_keyVisualSeed, _visualSeed);
+    }
     
     // Simple logic to reset intake if day has changed (very basic)
     final lastDateStr = prefs.getString(_keyLastDate);
