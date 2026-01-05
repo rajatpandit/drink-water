@@ -1,0 +1,8 @@
+{
+  "track_id": "mvp_water_tracker_20260105",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-01-05T00:00:00Z",
+  "updated_at": "2026-01-05T00:00:00Z",
+  "description": "Build the MVP for the Water Tracker app, including the main tracking screen, goal setting, and local data persistence."
+}
